@@ -1,0 +1,149 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply h-full;
+  }
+
+  body {
+    @apply h-full bg-slate-950 text-slate-100;
+  }
+
+  #root {
+    @apply h-full;
+  }
+}
+
+@layer components {
+  .workflow-node {
+    @apply rounded-lg border border-slate-700 bg-slate-800 shadow-lg transition-all duration-200;
+  }
+
+  .workflow-node-header {
+    @apply flex items-center gap-2 px-4 py-3 font-semibold text-white;
+  }
+
+  .workflow-node-content {
+    @apply border-t border-slate-700 px-4 py-3 text-sm;
+  }
+
+  .workflow-node:hover {
+    @apply border-slate-600 shadow-xl;
+  }
+
+  .workflow-node.selected {
+    @apply border-blue-500 shadow-lg shadow-blue-500/20;
+  }
+
+  .node-handle {
+    @apply !bg-slate-600;
+  }
+
+  .node-handle.connection-valid {
+    @apply !bg-green-500;
+  }
+
+  .node-handle.connection-invalid {
+    @apply !bg-red-500;
+  }
+
+  .edge-path {
+    @apply animate-flow-pulse;
+  }
+
+  .panel-base {
+    @apply rounded-lg border border-slate-700 bg-slate-800 shadow-lg;
+  }
+
+  .button-primary {
+    @apply rounded-lg bg-blue-600 px-4 py-2 font-medium text-white transition-colors hover:bg-blue-700 active:bg-blue-800 disabled:opacity-50;
+  }
+
+  .button-secondary {
+    @apply rounded-lg border border-slate-700 bg-slate-700 px-4 py-2 font-medium text-white transition-colors hover:bg-slate-600 active:bg-slate-700;
+  }
+
+  .button-danger {
+    @apply rounded-lg bg-red-600 px-4 py-2 font-medium text-white transition-colors hover:bg-red-700 active:bg-red-800;
+  }
+
+  .button-ghost {
+    @apply rounded-lg px-4 py-2 font-medium text-slate-300 transition-colors hover:bg-slate-700 active:bg-slate-600;
+  }
+
+  .input-base {
+    @apply rounded-lg border border-slate-600 bg-slate-700 px-3 py-2 text-white placeholder-slate-400 transition-colors focus:border-blue-500 focus:outline-none focus:ring-1 focus:ring-blue-500;
+  }
+
+  .form-label {
+    @apply text-sm font-medium text-slate-300;
+  }
+
+  .badge {
+    @apply inline-flex items-center rounded-full px-2 py-1 text-xs font-semibold;
+  }
+
+  .badge-success {
+    @apply bg-green-500/20 text-green-400;
+  }
+
+  .badge-error {
+    @apply bg-red-500/20 text-red-400;
+  }
+
+  .badge-warning {
+    @apply bg-yellow-500/20 text-yellow-400;
+  }
+
+  .badge-info {
+    @apply bg-blue-500/20 text-blue-400;
+  }
+}
+
+/* React Flow customization */
+.react-flow-attribution {
+  @apply !bottom-2 !right-2 !bg-slate-800 !text-slate-400;
+}
+
+.react-flow {
+  @apply bg-gradient-to-br from-slate-950 to-slate-900;
+}
+
+.react-flow__edge-path {
+  @apply stroke-blue-500 stroke-2;
+}
+
+.react-flow__edge.selected .react-flow__edge-path {
+  @apply stroke-blue-400;
+}
+
+.react-flow__minimap {
+  @apply !border-slate-700 !bg-slate-800;
+}
+
+.react-flow__controls {
+  @apply !bg-slate-800 !border-slate-700 !shadow-lg;
+}
+
+.react-flow__controls button {
+  @apply !border-slate-600 !bg-slate-700 !text-white hover:!bg-slate-600;
+}
+
+.react-flow__panel {
+  @apply panel-base;
+}
+
+/* Scrollbar styles */
+::-webkit-scrollbar {
+  @apply h-2 w-2;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-slate-700 hover:bg-slate-600;
+}

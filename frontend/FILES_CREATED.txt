@@ -1,0 +1,120 @@
+AUTOFLOW FRONTEND - COMPLETE FILE MANIFEST
+=============================================
+
+All files have been created in:
+/Users/sirish/Library/Application Support/Claude/local-agent-mode-sessions/78d3dad5-2725-4e8c-82de-b58518ed677f/0890fdc7-3fce-4f5b-a1f0-93138b9f7715/local_7744df30-afa3-402c-9bc2-577337daa4cc/outputs/autoflow/frontend/
+
+ROOT CONFIGURATION FILES (11 files):
+1. package.json                - NPM dependencies and scripts
+2. vite.config.ts             - Vite build configuration with React plugin and API proxy
+3. tailwind.config.js         - Tailwind CSS theme and extensions
+4. tsconfig.json              - TypeScript compiler options
+5. tsconfig.node.json         - TypeScript config for Node files
+6. postcss.config.js          - PostCSS configuration with autoprefixer
+7. index.html                 - HTML root file
+8. .gitignore                 - Git ignore patterns
+9. SETUP.md                   - Complete setup and architecture guide
+10. FILES_CREATED.txt         - This manifest file
+11. public/favicon.svg        - Lightning bolt app icon (SVG)
+
+SOURCE CODE STRUCTURE:
+=====================
+
+src/main.tsx                                 - React entry point
+src/App.tsx                                  - Main app with routing (list + editor)
+src/index.css                                - Tailwind imports + custom component styles
+
+src/types/
+  └─ index.ts                                - TypeScript type definitions (Workflow, NodeType, etc.)
+
+src/services/
+  └─ api.ts                                  - Axios-based API client for all backend endpoints
+
+src/store/
+  └─ workflowStore.ts                        - Zustand store with workflow state and actions
+
+src/utils/
+  └─ nodeRegistry.ts                         - Node type registry, icons, colors, categories
+
+src/hooks/
+  └─ useDragAndDrop.ts                       - Custom hook for drag-drop from palette to canvas
+
+src/components/common/
+  ├─ Sidebar.tsx                             - Left sidebar: workflow list, new button
+  └─ Header.tsx                              - Top bar: title, save, run, schedule, history buttons
+
+src/components/editor/
+  ├─ WorkflowEditor.tsx                      - Main React Flow canvas + palette integration
+  ├─ NodePalette.tsx                         - Draggable node types grouped by category
+  └─ CustomEdge.tsx                          - Styled edges with delete button on hover
+
+src/components/nodes/
+  ├─ BaseNode.tsx                            - Base component for all node types
+  ├─ LLMNode.tsx                             - LLM call node (uses BaseNode)
+  ├─ HttpNode.tsx                            - HTTP request node (uses BaseNode)
+  ├─ FileNode.tsx                            - File operations node (uses BaseNode)
+  ├─ TransformNode.tsx                       - Data transformation node (uses BaseNode)
+  ├─ ConditionalNode.tsx                     - Conditional logic node with true/false outputs
+  ├─ ScriptNode.tsx                          - Python script execution node
+  └─ DelayNode.tsx                           - Delay node
+
+src/components/panels/
+  ├─ PropertiesPanel.tsx                     - Right sidebar for node configuration
+  ├─ RunHistoryPanel.tsx                     - Slide-out panel showing execution history
+  └─ ScheduleDialog.tsx                      - Modal for workflow scheduling (cron/interval)
+
+TOTAL FILES: 31
+
+KEY FEATURES IMPLEMENTED:
+========================
+✓ Complete React 18 + TypeScript setup
+✓ React Router v6 with two pages (list, editor)
+✓ React Flow visual editor with drag-drop
+✓ Zustand state management
+✓ Tailwind CSS dark theme
+✓ 7 built-in node types with category colors
+✓ Properties panel for node configuration
+✓ Execution history viewer
+✓ Schedule configuration (cron + interval)
+✓ Axios API client for backend integration
+✓ Custom styled edges with delete buttons
+✓ Mini-map navigation
+✓ Grid background
+✓ Pan/zoom controls
+✓ Node selection and editing
+✓ Workflow CRUD operations
+✓ Error handling and status display
+✓ Responsive dark theme UI
+
+STYLING DETAILS:
+===============
+- Dark theme: slate-950/900 backgrounds
+- Color-coded node categories:
+  * AI (LLM): purple-600/700
+  * HTTP: blue-600/700
+  * File: green-600/700
+  * Logic (Conditional): orange-600/700
+  * Utility (Script, Delay): gray-600/700
+- Smooth animations and transitions
+- Custom scrollbars
+- React Flow customizations
+- Professional n8n/Windmill-inspired design
+
+SETUP INSTRUCTIONS:
+==================
+1. cd /path/to/autoflow/frontend
+2. npm install
+3. Ensure backend is running on http://localhost:8000
+4. npm run dev
+5. Open http://localhost:5173 in browser
+
+The app will:
+- Load all workflows from the backend
+- Display workflow list in sidebar
+- Allow creating new workflows
+- Provide a visual drag-drop editor
+- Execute workflows and show history
+- Support scheduling with cron expressions
+
+All imports are properly resolved and connected to the store.
+All components are fully functional with no stubs or TODOs.
